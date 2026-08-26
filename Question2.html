@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Details</title>
+</head>
+<body>
+    <button id="getUserBtn">Get User Details</button>
+    <div id="details"></div>
+
+    <script>
+        document.getElementById('getUserBtn').addEventListener('click', function() {
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', 'https://jsonplaceholder.typicode.com/users/1', true);
+            
+            xhr.onload = function() {
+                if (xhr.status === 200) {
+                    const user = JSON.parse(xhr.responseText);
+                    const detailsDiv = document.getElementById('details');
+                    detailsDiv.innerHTML = `
+                        <p><strong>Name:</strong> ${user.name}</p>
+                        <p><strong>Email:</strong> ${user.email}</p>
+                        <p><strong>Phone:</strong> ${user.phone}</p>
+                    `;
+                }
+            };
+            
+            xhr.send();
+        });
+    </script>
+</body>
+</html>

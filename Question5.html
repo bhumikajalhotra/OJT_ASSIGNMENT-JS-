@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Form</title>
+    <style>
+        .error { color: red; font-size: 14px; }
+        .success { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <form id="loginForm">
+        <div>
+            <label>Username:</label>
+            <input type="text" id="username">
+            <div id="userError" class="error"></div>
+        </div>
+        <br>
+        <div>
+            <label>Password:</label>
+            <input type="password" id="password">
+            <div id="passError" class="error"></div>
+        </div>
+        <br>
+        <button type="submit">Login</button>
+    </form>
+    <div id="message"></div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            const userError = document.getElementById('userError');
+            const passError = document.getElementById('passError');
+            const message = document.getElementById('message');
+
+            userError.textContent = '';
+            passError.textContent = '';
+            message.textContent = '';
+
+            const usernameRegex = /^[a-zA-Z][a-zA-Z0-9_]{4,14}$/;
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$%^&*!]).{8,}$/;
+
+            let isValid = true;
+
+            if (!usernameRegex.test(username)) {
+                userError.textContent = 'Username must be 5-15 characters, start with a letter, and contain only letters, numbers, or underscores.';
+                isValid = false;
+            }
+
+            if (!passwordRegex.test(password)) {
+                passError.textContent = 'Password must be at least 8 characters, include 1 uppercase, 1 lowercase, 1 number, and 1 special character (@#$%^&*!).';
+                isValid = false;
+            }
+
+            if (isValid) {
+                message.className = 'success';
+                message.textContent = 'Login Successful';
+            }
+        });
+    </script>
+</body>
+</html>
+
